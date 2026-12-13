@@ -236,9 +236,21 @@ function favoriListesiniCiz(sicakliklar = favoriListesiniCiz.sonSicakliklar || [
     );
     oge.addEventListener('click', () => tahminiYukle(sehir));
     oge.addEventListener('keydown', (olay) => { if (olay.key === 'Enter') tahminiYukle(sehir); });
+    // Köşedeki × düğmesi: şehri açmadan favorilerden çıkarır
+    const sil = ogeOlustur('button', 'favori-sil', '×');
+    sil.type = 'button';
+    sil.title = `${sehir.ad} favorilerden çıkar`;
+    sil.setAttribute('aria-label', `${sehir.ad} favorilerden çıkar`);
+    sil.addEventListener('click', (olay) => {
+      olay.stopPropagation(); // satırın kendi tıklaması (şehri açma) çalışmasın
+      favoriSil(sehir);
+    });
+    oge.append(sil);
+
     liste.append(oge);
   });
 }
+
 
 // Bütün favorilerin anlık sıcaklığını tek istekle alır (Open-Meteo çoklu konumu destekler)
 async function favoriSicakliklariniYukle() {
@@ -268,6 +280,13 @@ function favoriDugmesiniGuncelle() {
   dugme.classList.toggle('dolu', favori);
   dugme.setAttribute('aria-label', favori ? 'Favorilerden çıkar' : 'Favorilere ekle');
   dugme.title = favori ? 'Favorilerden çıkar' : 'Favorilere ekle';
+}
+// Listedeki × düğmesi için: verilen şehri favorilerden siler
+async function favoriSil(sehir) {
+  if (!db) return;
+  const { error } = await db.from('favori_sehirler').delete().eq('id', sehir.id);
+  if (error) return hataGoster('Favorilerden çıkarılamadı: ' + error.message);
+  await favorileriYukle();
 }
 
 async function favoriDegistir() {
