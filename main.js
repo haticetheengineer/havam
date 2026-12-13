@@ -29,6 +29,8 @@ function pencereOlustur() {
     // macOS'ta başlık çubuğunu gizleyip pencere düğmelerini içeriğin üstüne koyar
     titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
     backgroundColor: '#1e3a5f',
+    // Windows ve Linux'ta görev çubuğundaki simge (geliştirirken)
+    icon: path.join(__dirname, 'build', 'icon.png'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
       contextIsolation: true, // Sayfa ile Electron'un iç dünyası birbirinden ayrı
@@ -44,6 +46,11 @@ function pencereOlustur() {
 }
 
 app.whenReady().then(() => {
+  // Geliştirirken (npm start) Dock'ta Electron yerine Havam simgesi görünsün.
+  // Paketlenmiş uygulamada simgeyi electron-builder zaten koyar.
+  if (process.platform === 'darwin' && !app.isPackaged) {
+    app.dock.setIcon(path.join(__dirname, 'build', 'icon.png'));
+  }
   const ayarlar = ayarlariOku();
   ipcMain.handle('ayarlari-getir', () => ayarlar);
   // Sayfa hangi işletim sisteminde çalıştığını bilsin (macOS'ta üst boşluk için)
