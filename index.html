@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; connect-src https://*.supabase.co wss://*.supabase.co https://api.open-meteo.com https://geocoding-api.open-meteo.com; style-src 'self'; img-src 'self' data:">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Havam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-tema="gece">
+  <div class="arka-plan" aria-hidden="true"></div>
+
+  <div class="kabuk">
+    <!-- Kenar çubuğu: arama ve favoriler -->
+    <aside class="kenar">
+      <div class="marka">
+        <span class="logo" aria-hidden="true">⛅</span>
+        <strong>Havam</strong>
+      </div>
+
+      <div class="arama">
+        <input id="arama-kutusu" type="search" placeholder="Şehir ara…" autocomplete="off" aria-label="Şehir ara">
+        <ul id="arama-sonuclari" class="arama-sonuclari" hidden></ul>
+      </div>
+
+      <div class="kenar-baslik">Favori şehirler</div>
+      <ul id="favori-listesi" class="favori-listesi"></ul>
+      <p id="favori-bos" class="favori-bos" hidden>Bir şehir arayıp ☆ ile favorilere ekle.</p>
+    </aside>
+
+    <!-- Ana alan -->
+    <main class="ana">
+      <p id="hata" class="hata" role="alert" hidden></p>
+
+      <section class="kahraman">
+        <div class="kahraman-sol">
+          <div class="sehir-satiri">
+            <h1 id="sehir-adi">Nevşehir</h1>
+            <button id="favori-dugme" class="favori-dugme" type="button" aria-label="Favorilere ekle">☆</button>
+          </div>
+          <p id="tarih" class="tarih">—</p>
+          <div class="sicaklik-satiri">
+            <span id="anlik-sicaklik" class="anlik-sicaklik">—°</span>
+            <span id="anlik-simge" class="anlik-simge" aria-hidden="true"></span>
+          </div>
+          <p id="durum" class="durum">Yükleniyor…</p>
+          <p id="en-yuksek-dusuk" class="en-yuksek-dusuk"></p>
+        </div>
+        <div id="detaylar" class="detaylar"></div>
+      </section>
+
+      <section class="cam kart">
+        <div class="kart-baslik">
+          <h2>Saatlik tahmin</h2>
+          <span class="alt-yazi">Önümüzdeki 24 saat</span>
+        </div>
+        <div class="saatlik-kaydirma">
+          <div id="saatlik" class="saatlik"></div>
+        </div>
+      </section>
+
+      <section class="cam kart">
+        <div class="kart-baslik">
+          <h2>7 günlük tahmin</h2>
+        </div>
+        <div id="gunluk" class="gunluk"></div>
+      </section>
+
+      <footer class="kaynak">
+        Hava verisi: <span>Open-Meteo.com</span> (CC BY 4.0) · Son güncelleme: <span id="guncelleme">—</span>
+        <button id="yenile" type="button" class="metin-dugme">↻ Yenile</button>
+      </footer>
+    </main>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
