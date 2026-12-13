@@ -18,6 +18,7 @@
   "build": {
     "appId": "tr.edu.kapadokya.havam",
     "productName": "Havam",
+    "icon": "build/icon.png",
     "files": [
       "index.html",
       "style.css",
